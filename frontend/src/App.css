@@ -1,0 +1,226 @@
+/* ================== Reset & Base ================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f8ff; /* Light sky background */
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ================== Navbar ================== */
+.navbar {
+  background: linear-gradient(90deg, #4caf50, #8bc34a); /* green gradient */
+  color: #fff;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar .logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.navbar .profile {
+  cursor: pointer;
+  background-color: #ffffff22;
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: background 0.2s;
+}
+
+.navbar .profile:hover {
+  background-color: #ffffff44;
+}
+
+/* ================== Sidebar ================== */
+.sidebar {
+  width: 220px;
+  background-color: #ffffff;
+  border-right: 2px solid #c8e6c9;
+  min-height: 100vh;
+  padding-top: 20px;
+  position: fixed;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li {
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-left: 4px solid transparent;
+}
+
+.sidebar ul li:hover {
+  background-color: #c8e6c9; /* light green hover */
+  border-left: 4px solid #4caf50;
+  font-weight: bold;
+}
+
+/* ================== Main Content ================== */
+.main {
+  margin-left: 220px;
+  padding: 25px;
+  min-height: 100vh;
+  background-color: #e8f5e9; /* very light green background */
+}
+
+.section-card {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  transition: transform 0.2s;
+}
+
+.section-card:hover {
+  transform: translateY(-3px);
+}
+
+/* ================== Buttons ================== */
+button {
+  padding: 8px 16px;
+  border: none;
+  background-color: #4caf50;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: all 0.2s;
+}
+
+button:hover {
+  background-color: #388e3c;
+}
+
+/* ================== Tables ================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background-color: #ffffff;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+table th, table td {
+  padding: 12px 15px;
+  text-align: left;
+}
+
+table th {
+  background-color: #81c784; /* medium green */
+  color: #fff;
+}
+
+table tr:nth-child(even) {
+  background-color: #f1f8e9; /* light green row */
+}
+
+table tr:hover {
+  background-color: #dcedc8;
+}
+
+/* ================== Forms ================== */
+input, select, textarea {
+  padding: 10px;
+  margin: 5px 0;
+  width: 100%;
+  border: 1px solid #c8e6c9;
+  border-radius: 5px;
+  background-color: #f9fbe7;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #4caf50;
+  outline: none;
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+/* ================== Cards/Info ================== */
+.card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  transition: all 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+/* ================== Alerts / Messages ================== */
+.alert {
+  padding: 12px 15px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.alert-success {
+  background-color: #4caf50;
+}
+
+.alert-error {
+  background-color: #f44336;
+}
+
+.alert-info {
+  background-color: #2196f3;
+}
+
+/* ================== Charts / Graphs ================== */
+.chart-container {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+/* ================== Footer ================== */
+.footer {
+  text-align: center;
+  padding: 15px;
+  background-color: #4caf50;
+  color: #fff;
+  margin-top: 20px;
+  border-radius: 5px;
+}
+
+/* ================== Utility Classes ================== */
+.text-center {
+  text-align: center;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.p-15 {
+  padding: 15px;
+}
