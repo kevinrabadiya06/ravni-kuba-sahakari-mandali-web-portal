@@ -4,7 +4,7 @@ import api from "../api/api";
 function Members() {
   const [members, setMembers] = useState([]);
   const [me, setMe] = useState(null);
-  const [form, setForm] = useState({ name: "", mobile: "", password: "", role: "member" });
+  const [form, setForm] = useState({ name: "", mobile: "", role: "member" });
 
   useEffect(() => {
     fetchAll();
@@ -27,7 +27,7 @@ function Members() {
     e.preventDefault();
     try {
       await api.post("/members", form);
-      setForm({ name: "", mobile: "", password: "", role: "member" });
+      setForm({ name: "", mobile: "", role: "member" });
       fetchAll();
     } catch (err) {
       console.error("Error adding member:", err);
@@ -50,10 +50,9 @@ function Members() {
       <h2 style={{marginBottom:12}}>Mandali Members</h2>
 
       {me?.role === "admin" && (
-        <form onSubmit={handleSubmit} style={{display:"grid", gridTemplateColumns:"1fr 1fr 1fr auto", gap:8, marginBottom:12}}>
+        <form onSubmit={handleSubmit} style={{display:"grid", gridTemplateColumns:"1fr 1fr auto", gap:8, marginBottom:12}}>
           <input className="input" type="text" placeholder="Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
           <input className="input" type="text" placeholder="Mobile" value={form.mobile} onChange={(e) => setForm({ ...form, mobile: e.target.value })} required />
-          <input className="input" type="password" placeholder="Temp Password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required />
           <button type="submit" className="btn btn-primary">Add Member</button>
         </form>
       )}

@@ -3,7 +3,7 @@ import API from "../api/api";
 
 export default function Profile({ user, setUser }) {
   const [profile, setProfile] = useState(null);
-  const [form, setForm] = useState({ name: "", email: "", mobile: "" });
+  const [form, setForm] = useState({ name: "", mobile: "" });
   const [otpField, setOtpField] = useState("");
   const [otpSentFor, setOtpSentFor] = useState(null);
   const [oldPassword,setOldPassword] = useState("");
@@ -14,11 +14,11 @@ export default function Profile({ user, setUser }) {
   const load = async () => {
     const res = await API.get("/profile");
     setProfile(res.data);
-    setForm({ name: res.data.name || "", email: res.data.email || "", mobile: res.data.mobile || "" });
+    setForm({ name: res.data.name || "", mobile: res.data.mobile || "" });
   };
 
   const saveProfile = async () => {
-    try { await API.put("/profile", { name: form.name, email: form.email }); alert("Saved"); load(); } catch(e){ alert(e.response?.data?.message || "Failed"); }
+    try { await API.put("/profile", { name: form.name }); alert("Saved"); load(); } catch(e){ alert(e.response?.data?.message || "Failed"); }
   };
 
   const sendMobileOtp = async () => {
@@ -50,11 +50,6 @@ export default function Profile({ user, setUser }) {
         <div>
           <label className="small">Name</label>
           <input className="input" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} />
-        </div>
-        <div style={{height:8}}/>
-        <div>
-          <label className="small">Email</label>
-          <input className="input" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} />
         </div>
         <div style={{height:8}}/>
         <div>

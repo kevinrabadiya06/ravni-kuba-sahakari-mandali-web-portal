@@ -8,7 +8,13 @@ const farmerSchema = new mongoose.Schema({
   totalAmountPay: { type: Number },
   landAreaVigha: { type: Number },
   dueDate: { type: Date },
-  status: { type: String, enum: ["pending", "approved", "rejected"], default: "pending" }
+  status: { type: String, enum: ["pending", "approved", "rejected"], default: "pending" },
+  // Interest calculation fields
+  concessionalRate: { type: Number, default: 7 }, // percent per annum
+  promptRepaymentIncentive: { type: Number, default: 3 }, // percent
+  normalRate: { type: Number, default: 10 }, // bank normal rate; adjustable
+  disbursedAt: { type: Date },
+  closedAt: { type: Date }
 }, { timestamps: true });
 
 module.exports = mongoose.model("Farmer", farmerSchema);
